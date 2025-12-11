@@ -28,4 +28,36 @@ router.post('/', (req, res) => {
     res.status(201).json(newProduct);
 });
 
+// GET /products/:id - Get produtcs by ID
+router.get('/:id', (req, res) => {
+    const { id } = req.params;
+    const product = products.find(p => p.id === parseInt(id));
+
+    
+    if (!product) {
+        return res.status(404).json({ message: 'Producto no encontrado' });
+    }
+
+    res.status(200).json(product);
+});
+
+// PUT /products/:id - update a product 
+router.put('/:id', (req, res) => {
+    const { id } = req.params;
+    const { name, descr, price } = req.body;
+
+    const index = products.findIndex(p => p.id === parseInt(id));
+
+    if (index === -1) {
+        return res.status(404).json({ message: 'Producto no encontrado para actualizar' });
+    }
+
+
+    products[index].name = name || products[index].name;
+    products[index].descr = descr || products[index].descr;
+    products[index].price = price || products[index].price;
+
+    res.status(200).json(products[index]);
+});
+
 module.exports = router;

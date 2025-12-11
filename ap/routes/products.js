@@ -60,4 +60,19 @@ router.put('/:id', (req, res) => {
     res.status(200).json(products[index]);
 });
 
+// DELETE /products/:id - Delete a Product
+router.delete('/:id', (req, res) => {
+    const { id } = req.params;
+    const index = products.findIndex(p => p.id === parseInt(id));
+
+    if (index === -1) {
+        return res.status(404).json({ message: 'Producto no encontrado' });
+    }
+
+    
+    products.splice(index, 1);
+    
+    res.status(200).json({ message: 'Producto eliminado exitosamente' });
+});
+
 module.exports = router;

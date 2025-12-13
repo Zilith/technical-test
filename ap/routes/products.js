@@ -1,28 +1,17 @@
 const express = require('express');
+const productController = require("../controllers/products.controller")
 const router = express.Router();
-let products = [];
 
 // GET /products - Get all products
-router.get('/', (req, res) => {
-    res.status(200).json(products);
-});
-
+router.get('/', productController.getAllProducts);
+// GET /products - Get product by id
+router.get('/:id', productController.getProductById);
 // POST /products - Create product
-router.post('/', (req, res) => {
-    const { name, descr, price } = req.body;
-    const newProduct = {
-        id: products.length + 1,
-        name,
-        descr,
-        price,
-        creationDate: new Date()
-    };
-    products.push(newProduct);
-    res.status(201).json(newProduct);
-});
+router.post('/', productController.createProduct);
+// PUT /products - update product
+router.put('/:id', productController.updateProduct);
+// DELETE /products - delete product
+router.delete('/:id', productController.deleteProduct);
 
-/**
- * Were missing some routes here...
- */
 
 module.exports = router;

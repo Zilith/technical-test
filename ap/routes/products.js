@@ -9,7 +9,7 @@ router.post('/', productController.createProduct);
 // PUT /products - update product
 router.put('/:id', productController.updateProduct);
 // DELETE /products - delete product
-router.delete('/:id', productController.updateProduct);
+router.delete('/:id', productController.deleteProduct);
 
 
 module.exports = router;

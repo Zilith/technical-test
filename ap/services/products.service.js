@@ -19,15 +19,23 @@ exports.createProduct = (data) => {
 
 exports.updateProduct = (id, data) => {
     const product = products.find(p => p.id === Number(id));
-    console.log("Este es el indice que encontre: ", product)
 
-    if(product)
-    {
+    if (product) {
         const { name, descr, price } = data;
         product.name = name
         product.descr = descr
         product.price = price
     } else {
         throw new Error("Product not found");
+    }
+}
+
+exports.deleteProduct = (id) => {
+    const idx = products.findIndex(p => p.id === Number(id));
+
+    if (idx === -1) {
+        throw new Error("Product not found");
+    } else {
+        products.splice(idx, 1)
     }
 }

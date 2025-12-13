@@ -25,8 +25,17 @@ exports.updateProduct = (req, res) => {
         res.status(200).json(productService.updateProduct(req.params.id, req.body));
     } catch (error) {
         res.status(404).json({
-            message: "Prduct not found"
+            message: "Product not found"
         })
     }
 }
 
+exports.deleteProduct = (req, res) => {
+    try {
+        res.status(204).json(productService.deleteProduct(req.params.id));
+    } catch (error) {
+        res.status(404).json({
+            message: "Product not found"
+        })
+    }
+}

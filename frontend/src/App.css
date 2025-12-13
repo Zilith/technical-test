@@ -1,0 +1,117 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background-color: #fdf6f0; /* crema */
+  color: #4a4a4a;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #5a7fa6; /* azul pastel */
+  margin-bottom: 25px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(90, 127, 166, 0.15);
+}
+
+.form input {
+  flex: 1 1 200px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #e2d9d2;
+  background-color: #fffaf7;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #b5cde6;
+}
+
+.form button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 12px;
+  background-color: #b5cde6; /* azul pastel */
+  color: #2f4f6f;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background-color: #a4bfdc;
+}
+
+.list {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: #ffffff;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(216, 186, 212, 0.25);
+}
+
+.card-info p {
+  margin: 6px 0;
+}
+
+.card-info strong {
+  font-size: 18px;
+  color: #6b8db4;
+}
+
+.card-info small {
+  color: #9b9b9b;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-actions button {
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.card-actions button:first-child {
+  background-color: #cde3f1; /* azul suave */
+  color: #355f7d;
+}
+
+.card-actions button:first-child:hover {
+  background-color: #bdd8ea;
+}
+
+.card-actions button:last-child {
+  background-color: #f1c7d6; /* rosado pastel */
+  color: #7a3047;
+}
+
+.card-actions button:last-child:hover {
+  background-color: #e9b7c9;
+}

@@ -39,3 +39,13 @@ exports.deleteProduct = (id) => {
         products.splice(idx, 1)
     }
 }
+
+exports.getProductById = (id) => {
+    const product = products.find(p => p.id === Number(id));
+
+    if (product) {
+        return product;
+    } else {
+        throw new Error("Product not found");
+    }
+}

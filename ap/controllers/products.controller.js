@@ -39,3 +39,14 @@ exports.deleteProduct = (req, res) => {
         })
     }
 }
+
+exports.getProductById = (req, res) => {
+    try {
+        res.status(200).json(productService.getProductById(req.params.id));
+    } catch (error) {
+        res.status(404).json({
+            message: "Product not found"
+        })
+    }
+}
+

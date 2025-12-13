@@ -4,6 +4,8 @@ const router = express.Router();
 
 // GET /products - Get all products
 router.get('/', productController.getAllProducts);
+// GET /products - Get product by id
+router.get('/:id', productController.getProductById);
 // POST /products - Create product
 router.post('/', productController.createProduct);
 // PUT /products - update product

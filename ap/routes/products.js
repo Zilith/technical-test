@@ -183,5 +183,42 @@ router.put('/:id', (req, res) => {
     }
 });
 
+// DELETE /products/:id - Delete product
+router.delete('/:id', (req, res) => {
+    try {
+        const { id } = req.params;
+
+        if (isNaN(id)) {
+            return res.status(400).json({ 
+                success: false,
+                error: 'El ID debe ser un número válido' 
+            });
+        }
+
+        const productIndex = products.findIndex(p => p.id === parseInt(id));
+
+        if (productIndex === -1) {
+            return res.status(404).json({ 
+                success: false,
+                error: 'Producto no encontrado' 
+            });
+        }
+
+        const deletedProduct = products.splice(productIndex, 1)[0];
+
+        res.status(200).json({ 
+            success: true,
+            message: 'Producto eliminado exitosamente', 
+            data: deletedProduct 
+        });
+    } catch (error) {
+        res.status(500).json({ 
+            success: false,
+            error: 'Error al eliminar el producto', 
+            details: error.message 
+        });
+    }
+});
+
 
 module.exports = router;
